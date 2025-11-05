@@ -1,0 +1,97 @@
+{
+  "virtual_sensors": [
+    {
+      "id": "vs_battery_monitor",
+      "name": "Battery Health Monitor",
+      "description": "Monitors battery SOC, SOH, and voltage",
+      "inputs": [
+        {
+          "device": "iot_device_1",
+          "position": 0,
+          "variable": "x1",
+          "label": "State of Charge (SOC)"
+        },
+        {
+          "device": "iot_device_1",
+          "position": 1,
+          "variable": "x2",
+          "label": "State of Health (SOH)"
+        },
+        {
+          "device": "iot_device_2",
+          "position": 0,
+          "variable": "x3",
+          "label": "Voltage"
+        }
+      ],
+      "formula": "(x1 * x2 / 100) + x3",
+      "strategy": "on_trigger",
+      "max_input_age": 30000,
+      "allow_partial": true,
+      "default_values": {
+        "x3": 0
+      },
+      "output": {
+        "mqtt_topic": "virtual/battery_health",
+        "socket_event": "battery_update",
+        "include_metadata": true
+      }
+    },
+    {
+      "id": "vs_heat_index",
+      "name": "Heat Index Calculator",
+      "description": "Example: Temperature and Humidity based heat index",
+      "inputs": [
+        {
+          "device": "iot_device_1",
+          "position": 0,
+          "variable": "x1",
+          "label": "Temperature"
+        },
+        {
+          "device": "iot_device_1",
+          "position": 1,
+          "variable": "x2",
+          "label": "Humidity"
+        }
+      ],
+      "formula": "x1 + (0.5 * x2)",
+      "strategy": "on_trigger",
+      "max_input_age": 60000,
+      "allow_partial": false,
+      "output": {
+        "mqtt_topic": "virtual/heat_index",
+        "socket_event": "heat_index_update"
+      }
+    },
+    {
+      "id": "vs_periodic_example",
+      "name": "Periodic Calculation Example",
+      "description": "Calculates every 10 seconds regardless of new data",
+      "inputs": [
+        {
+          "device": "iot_device_1",
+          "position": 0,
+          "variable": "x1",
+          "label": "Value A"
+        },
+        {
+          "device": "iot_device_2",
+          "position": 0,
+          "variable": "x2",
+          "label": "Value B"
+        }
+      ],
+      "formula": "x1 + x2",
+      "strategy": "periodic",
+      "max_input_age": 120000,
+      "allow_partial": true,
+      "default_values": {
+        "x2": 0
+      },
+      "output": {
+        "mqtt_topic": "virtual/periodic_result"
+      }
+    }
+  ]
+}
